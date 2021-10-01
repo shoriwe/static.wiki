@@ -1,0 +1,93 @@
+## Description
+
+This is the main engine it self, it is implemented in `github.com/shoriwe/static/pkg/engine`, it handles all the project configuration, file manipulation, **Go to JavaScript/WASM** compilation
+
+## Usage
+
+### Templates, Scripts and assets search
+
+#### Templates
+
+The engine will need to know where to find all the templates file you prepared. For that you can approach the function **`LoadTemplates`** and pass to it the location of the directory that contains them.
+
+```go
+func LoadTemplates(location string) (Templates, error)
+```
+
+##### Usage example
+
+```go
+templates, loadError = engine.LoadTemplates("/path/to/my-project/templates")
+if loadError != nil {
+	t.Fatal(loadError)
+}
+```
+
+#### Scripts
+
+The engine auto compiles all the requested **Go** packages into **JavaScript**. To let the engine know where to find those packages approach the function **`LoadScripts`** and pass to it the location of the folder where they are and the output directory.
+
+```go
+func LoadScripts(location, output string) (Scripts, error)
+```
+
+**IMPORTANT**: In **`location`** you should only put directories containing a valid Go main package. For example:
+
+```plaintext
+scripts/
+└── hello-world
+    └── main.go
+```
+
+##### What is the `output` directory
+
+When you call `Generate` with a valid directory path, in the sense of **Scripts** all the compiled JavaScript code will be written to `/path/passed/to/generate/output`.
+
+##### Usage example
+
+```go
+scripts, loadError = engine.LoadScripts(
+	"/path/to/my-project/scripts", // This is the folder to search for the packages
+	"js",                          // When you call generate the compiled scripts will be stored in `/path/passed/to/generate/js`
+)
+if loadError != nil {
+	t.Fatal(loadError)
+}
+```
+
+#### Assets
+
+The engine will need to know where to find all the templates file you prepared. For that you can approach the function **`LoadTemplates`** and pass to it the location of the directory that contains them.
+
+```go
+func LoadTemplates(location string) (Templates, error)
+```
+
+##### Usage example
+
+```go
+templates, loadError = engine.LoadTemplates("/path/to/my-project/templates")
+if loadError != nil {
+	t.Fatal(loadError)
+}
+```
+
+### Engine creation
+
+
+
+### Template search and rendering
+
+
+
+### Minify your resulting JavaScript, HTML and JSON files
+
+
+
+### Handle a new web path
+
+
+
+### Generate the page
+
+

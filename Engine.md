@@ -148,11 +148,56 @@ if foundError != nil { // If there is no file with that relative path
 
 ### Minify your resulting JavaScript, HTML and JSON files
 
+- html
 
+```go
+func (engine *Engine) MinifyHTML(content []byte) ([]byte, error)
+```
+
+- javascript
+
+```go
+func (engine *Engine) MinifyJS(content []byte) ([]byte, error)
+```
+
+- json
+
+```go
+func (engine *Engine) MinifyJson(content []byte) ([]byte, error)
+```
 
 ### Handle a new web path
 
+To handle custom paths in your page, you can specify them with **`HandlePath`**, and pass to it the path you want to support and the function that will generate the content of it.
 
+```go
+func (engine *Engine) HandlePath(newPath string, loader ContentGenerator) error
+```
+
+#### Example
+
+```go
+handlingError := myEngine.HandlePath("/index.html",
+	func(e *engine.Engine) ([]byte, error) {
+		scriptUrl, getError := e.ScriptURL("hello-world")
+		if getError != nil {
+			return nil, getError
+		}
+		renderedTemplate, renderError := e.RenderTemplate("index.html",
+			map[string]string{
+				"url": scriptUrl,
+			},
+		)
+		if renderError != nil {
+			return nil, renderError
+		}
+		return e.MinifyHTML(renderedTemplate)
+	},
+)
+if handlingError != nil {
+	panic(handlingError)
+}
+```
 
 ### Generate the page
 

@@ -121,6 +121,31 @@ if renderError != nil {
 }
 ```
 
+### Getting Web pass of preloaded assets and scripts
+
+To easy manage web access to that resources, you can provide the relative path to each one with.
+
+For assets:
+
+```go
+func (engine *Engine) AssetURL(asset string) (string, error)
+```
+
+For scripts:
+
+```go
+func (engine *Engine) ScriptURL(script string) (string, error)
+```
+
+#### Example
+
+```go
+webPath, foundError := myEngine.AssetURL("images/gopher.png") // Web path for the file in `assets/images/gopher.png`
+if foundError != nil { // If there is no file with that relative path
+	panic(foundError
+}
+```
+
 ### Minify your resulting JavaScript, HTML and JSON files
 
 

@@ -57,16 +57,23 @@ if loadError != nil {
 
 #### Assets
 
-The engine will need to know where to find all the templates file you prepared. For that you can approach the function **`LoadTemplates`** and pass to it the location of the directory that contains them.
+The engine auto compiles all the requested **Go** packages into **JavaScript**. To let the engine know where to find those packages approach the function **`LoadScripts`** and pass to it the location of the folder where they are and the output directory.
 
 ```go
-func LoadTemplates(location string) (Templates, error)
+func LoadAssets(location, outputFolder string) (Assets, error)
 ```
+
+##### What is the `output` directory
+
+When you call `Generate` with a valid directory path, in the sense of **Assets** all the assets will be written to `/path/passed/to/generate/output`.
 
 ##### Usage example
 
 ```go
-templates, loadError = engine.LoadTemplates("/path/to/my-project/templates")
+assets, loadError = engine.LoadAssets(
+	"/path/to/my-project/scripts",  // This is the path to start looking for assets
+	"static"                        // When you call generate the assets will be stored in `/path/passed/to/generate/static`
+)
 if loadError != nil {
 	t.Fatal(loadError)
 }

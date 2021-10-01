@@ -81,11 +81,45 @@ if loadError != nil {
 
 ### Engine creation
 
+To create a new engine you can approach the function **`NewEngine`** and pass to it the created templates, scripts and assets references.
 
+```go
+func NewEngine(templates Templates, scripts Scripts, assets Assets) *Engine
+```
+
+#### Example
+
+```go
+myEngine := engine.NewEngine(
+	templates,
+	scripts,
+	assets,
+)
+```
 
 ### Template search and rendering
 
+To idiomatically load and render the templates you specific with **`LoadTemplates`**, you can approach the **`RenderTemplate`** function and pass to it the relative path from the specified folder.
 
+```go
+func (engine *Engine) RenderTemplate(template_ string, symbolMap map[string]string) ([]byte, error)
+```
+
+#### Example
+
+Having a template `templates/index-template.html`. You can call load and render it automatically with:
+
+```go
+renderedTemplate, renderError := e.RenderTemplate(
+	"index-template.html",     // Relative path from `templates`
+	map[string]string{
+		"url": scriptUrl,  // Passing a symbol to the template
+	},
+)
+if renderError != nil {
+	return nil, renderError
+}
+```
 
 ### Minify your resulting JavaScript, HTML and JSON files
 

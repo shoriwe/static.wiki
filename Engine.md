@@ -201,4 +201,17 @@ if handlingError != nil {
 
 ### Generate the page
 
+Finally when you are ready to export all your project call the **`Generate`** and a pass to it the path where you will want to write everything.
 
+```go
+func (engine *Engine) Generate(output string) error
+```
+
+#### Example
+
+```go
+generationError := myEngine.Generate("www/") // Output everything to the `www` folder
+if generationError != nil {
+	t.Fatal(generationError)
+}
+```
